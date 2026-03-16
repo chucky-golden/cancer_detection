@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>AI Skin Cancer Detection</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Skin Cancer Detection System</h1>
+
+        <p class="subtitle">
+            Upload a skin lesion image and let the AI analyze it
+        </p>
+
+        <form id="uploadForm" action="/predict" method="POST" enctype="multipart/form-data">
+
+            <label class="upload-area">
+
+                <p>Click here to select an image</p>
+
+                <input type="file" name="image" id="fileInput" accept="image/*" required>
+
+            </label>
+
+            <button type="submit">Analyze Image</button>
+
+        </form>
+
+        <div class="preview" id="previewContainer"></div>
+
+        <div class="loading" id="loading">
+
+            <div class="spinner"></div>
+
+            <p>AI is analyzing the image...</p>
+
+        </div>
+
+        {% if image %}
+
+        <div class="images">
+
+            <div class="card">
+
+                <h3>Uploaded Image</h3>
+
+                <img src="{{image}}">
+
+            </div>
+
+            {% endif %}
+
+            {% if highlighted %}
+
+            <div class="card">
+
+                <h3>Detected Lesion Area</h3>
+
+                <img src="{{highlighted}}">
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        {% if result %}
+
+        <div class="result-card">
+
+            <div class="result">
+
+                Prediction: {{result}}
+
+            </div>
+
+            <p>Probability Score: {{probability}}%</p>
+
+            <p>Detection Confidence: {{confidence}}%</p>
+
+            <p>Detected Lesion Type: {{lesion_type}}</p>
+
+            <div class="progress">
+
+                <div class="progress-bar" id="confidenceBar" data-value="{{confidence}}">
+
+                </div>
+
+            </div>
+
+            <div class="refresh">
+                <a href="/">Refresh</a>
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        <footer>
+
+            <p>AI Powered Dermatology Analysis System</p>
+
+        </footer>
+
+    </div>
+
+
+    <!-- Chatbot Floating Button -->
+    <button class="chatbot-btn" id="chatbotBtn">💬 Chat</button>
+
+    <!-- Chatbot Modal -->
+    <div class="chatbot-modal" id="chatbotModal">
+        <div class="chatbot-header">
+            <span>Self Assessment</span>
+            <button id="closeChat">&times;</button>
+        </div>
+        <div class="chatbot-body" id="chatbotBody">
+            <!-- Chat messages will appear here -->
+        </div>
+        <div class="chatbot-footer">
+            <textarea name="" id="chatInput" placeholder="Ask me anything..."></textarea>
+            <button id="sendChat">Send</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

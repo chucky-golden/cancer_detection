@@ -1,0 +1,17 @@
+the classes used
+| Code  | Meaning              |
+| ----- | -------------------- |
+| akiec | Actinic Keratoses    |
+| bcc   | Basal Cell Carcinoma |
+| bkl   | Benign Keratosis     |
+| df    | Dermatofibroma       |
+| nv    | Melanocytic Nevus    |
+| vasc  | Vascular Lesion      |
+| mel   | Melanoma             |
+
+
+and for the school project
+mel → Cancerous
+bcc → Cancerous
+akiec → Cancerous
+others → Non-Cancerous
